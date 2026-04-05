@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>代际共融型智慧养老平台 | 银龄智慧生活</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(145deg, #f0f9f0 0%, #e6f0e8 100%);
+            color: #1e2a2e;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* 容器 */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 4rem;
+        }
+
+        /* 头部样式 */
+        .hero {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 1rem 0;
+        }
+        .hero h1 {
+            font-size: 2.6rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #2b6e4f, #1f8a4c, #f4a261);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+            margin-bottom: 0.75rem;
+        }
+        .hero .sub {
+            font-size: 1.2rem;
+            color: #2c5e3c;
+            background: rgba(255,255,240,0.7);
+            display: inline-block;
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
+            backdrop-filter: blur(2px);
+            font-weight: 500;
+        }
+        .hero .tagline {
+            margin-top: 1rem;
+            font-size: 1rem;
+            color: #3a5a48;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        .hero .tagline i {
+            color: #e67e22;
+        }
+
+        /* 双卡片布局 */
+        .plan-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+            margin: 2.5rem 0 2rem;
+        }
+        .card {
+            flex: 1;
+            min-width: 280px;
+            background: #ffffffdd;
+            backdrop-filter: blur(2px);
+            background: rgba(255, 255, 245, 0.95);
+            border-radius: 2rem;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0,0,0,0.05);
+            transition: transform 0.25s ease, box-shadow 0.3s;
+            overflow: hidden;
+            border: 1px solid rgba(150, 200, 140, 0.4);
+        }
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 28px 40px -16px rgba(40, 90, 50, 0.25);
+            border-color: #c0dfb0;
+        }
+        .card-header {
+            padding: 1.8rem 1.8rem 1rem;
+            text-align: center;
+            border-bottom: 2px dashed #cfe3cf;
+        }
+        .card-header h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            margin-bottom: 0.5rem;
+        }
+        .price {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #2f6b47;
+            margin: 0.5rem 0 0.2rem;
+        }
+        .price small {
+            font-size: 0.9rem;
+            font-weight: normal;
+            color: #6c7a6a;
+        }
+        .badge {
+            background: #e9f5e6;
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #2d6a4f;
+            display: inline-block;
+        }
+        .feature-list {
+            padding: 1.8rem 1.8rem 2rem;
+            list-style: none;
+        }
+        .feature-list li {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1.25rem;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #1e3a2f;
+            padding: 0.5rem 0.5rem;
+            border-radius: 1rem;
+            transition: background 0.2s;
+            cursor: pointer;
+        }
+        .feature-list li i {
+            width: 2rem;
+            font-size: 1.4rem;
+            color: #3b8b5e;
+            text-align: center;
+        }
+        .feature-list li span {
+            flex: 1;
+        }
+        .feature-list li:hover {
+            background: #ecf9e9;
+            transform: scale(0.99);
+        }
+        .btn-outline, .btn-primary {
+            display: block;
+            width: 100%;
+            text-align: center;
+            padding: 0.8rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.2s;
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-family: inherit;
+        }
+        .btn-outline {
+            border: 1.5px solid #6c9e6f;
+            color: #2d6a4f;
+            background: white;
+        }
+        .btn-outline:hover {
+            background: #d9f0d4;
+            border-color: #3b8b5e;
+        }
+        .btn-primary {
+            background: #2c6e49;
+            color: white;
+            box-shadow: 0 2px 8px rgba(44,110,73,0.3);
+        }
+        .btn-primary:hover {
+            background: #1f5a3b;
+            transform: scale(0.98);
+        }
+        .card-footer {
+            padding: 0 1.8rem 2rem;
+        }
+        .divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #bddbaf, transparent);
+            margin: 1rem 1.8rem;
+        }
+
+        /* 代际共融专区 */
+        .intergen {
+            margin-top: 4rem;
+            background: #fefae6;
+            border-radius: 2rem;
+            padding: 1.8rem 2rem;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+            border: 1px solid #f5e6b0;
+        }
+        .intergen h3 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #b4652a;
+            margin-bottom: 1rem;
+        }
+        .intergen p {
+            max-width: 700px;
+            margin: 0 auto;
+            color: #5b4c2c;
+        }
+        .family-icons {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1.5rem;
+            font-size: 2rem;
+            color: #c28a40;
+        }
+
+        /* 模态框样式 */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(30, 40, 30, 0.8);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            visibility: hidden;
+            opacity: 0;
+            transition: visibility 0.2s, opacity 0.2s;
+        }
+        .modal-overlay.active {
+            visibility: visible;
+            opacity: 1;
+        }
+        .modal-container {
+            background: #fffef7;
+            max-width: 550px;
+            width: 90%;
+            border-radius: 2rem;
+            box-shadow: 0 30px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+            animation: fadeUp 0.3s ease;
+        }
+        @keyframes fadeUp {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        .modal-header {
+            background: #f0f3ea;
+            padding: 1.2rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e0e6d6;
+        }
+        .modal-header h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #2b6e4f;
+        }
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #7f8c6d;
+            transition: color 0.2s;
+        }
+        .close-modal:hover {
+            color: #c23b22;
+        }
+        .modal-body {
+            padding: 1.8rem;
+            max-height: 60vh;
+            overflow-y: auto;
+            color: #2c3e2b;
+        }
+        .modal-footer {
+            padding: 1rem 1.5rem 1.5rem;
+            text-align: right;
+        }
+        .health-form input, .health-form select, .health-form textarea {
+            width: 100%;
+            padding: 0.6rem;
+            margin: 0.5rem 0 1rem;
+            border-radius: 1rem;
+            border: 1px solid #cfdfc9;
+            background: #fefcf5;
+        }
+        button.small-btn {
+            background: #2c6e49;
+            color: white;
+            border: none;
+            padding: 0.5rem 1.2rem;
+            border-radius: 2rem;
+            cursor: pointer;
+        }
+        .memory-item {
+            background: #f1f8ec;
+            margin: 0.5rem 0;
+            padding: 0.7rem;
+            border-radius: 1rem;
+            border-left: 4px solid #6c9e6f;
+        }
+        hr {
+            margin: 1rem 0;
+            border-color: #e0e8db;
+        }
+        @media (max-width: 780px) {
+            .hero h1 { font-size: 2rem; }
+            .card-header h2 { font-size: 1.8rem; }
+            .feature-list li { font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- 头部 -->
+    <div class="hero">
+        <h1><i class="fas fa-hand-holding-heart"></i> 代际共融型智慧养老平台</h1>
+        <div class="sub">🌈 跨代关怀 · 智慧颐养 · 情感记忆</div>
+        <div class="tagline">
+            <i class="fas fa-leaf"></i> 让科技温暖岁月
+            <i class="fas fa-users"></i> 三代同乐 · 智慧陪伴
+        </div>
+    </div>
+
+    <!-- 双版本选项：公益版 & 付费版 -->
+    <div class="plan-grid">
+        <!-- 公益版卡片 -->
+        <div class="card">
+            <div class="card-header">
+                <h2><i class="fas fa-seedling"></i> 公益版</h2>
+                <div class="price">¥0 <small>/ 终身公益</small></div>
+                <div class="badge"><i class="fas fa-gift"></i> 基础适老服务</div>
+            </div>
+            <ul class="feature-list" id="free-features">
+                <li data-feature="travel_free" data-version="free">
+                    <i class="fas fa-map-marked-alt"></i> <span>旅游规划路线</span>
+                </li>
+                <li data-feature="vr_free" data-version="free">
+                    <i class="fas fa-vr-cardboard"></i> <span>VR体验</span>
+                </li>
+                <li data-feature="health_free" data-version="free">
+                    <i class="fas fa-heartbeat"></i> <span>AI健康评测</span>
+                </li>
+                <li data-feature="memoir_free" data-version="free">
+                    <i class="fas fa-book-open"></i> <span>回忆录代写</span>
+                </li>
+            </ul>
+            <div class="card-footer">
+                <button class="btn-outline" id="freePlanBtn"><i class="fas fa-hand-peace"></i> 开启公益服务</button>
+            </div>
+        </div>
+
+        <!-- 付费版卡片 (含额外回忆录入代写+记忆数据库) -->
+        <div class="card">
+            <div class="card-header">
+                <h2><i class="fas fa-crown"></i> 尊享付费版</h2>
+                <div class="price">¥39.9 <small>/ 月</small></div>
+                <div class="badge"><i class="fas fa-star"></i> 高级记忆管家 + AI深度服务</div>
+            </div>
+            <ul class="feature-list" id="paid-features">
+                <li data-feature="travel_paid" data-version="paid">
+                    <i class="fas fa-map-marked-alt"></i> <span>旅游规划路线</span>
+                </li>
+                <li data-feature="vr_paid" data-version="paid">
+                    <i class="fas fa-vr-cardboard"></i> <span>VR体验</span>
+                </li>
+                <li data-feature="health_paid" data-version="paid">
+                    <i class="fas fa-heartbeat"></i> <span>AI健康评测</span>
+                </li>
+                <li data-feature="memoir_premium" data-version="paid">
+                    <i class="fas fa-pen-fancy"></i> <span>回忆录入代写 (专业代笔+情感润色)</span>
+                </li>
+                <li data-feature="memorydb" data-version="paid">
+                    <i class="fas fa-database"></i> <span>记忆数据库 · 云端永存</span>
+                </li>
+            </ul>
+            <div class="card-footer">
+                <button class="btn-primary" id="paidPlanBtn"><i class="fas fa-gem"></i> 升级尊享版</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 代际共融理念模块 -->
+    <div class="intergen">
+        <h3><i class="fas fa-users-between"></i> 代际共融 · 暖意相传</h3>
+        <p>年轻人与长者共同使用平台：子女远程协助规划旅程，孙辈陪伴体验VR，AI健康数据共享家庭守护，专业代写回忆录留存家族记忆。<br>
+        <strong>公益版</strong>传递基础温暖，<strong>付费版</strong>解锁“记忆数据库”与“回忆录入代写”，打造永不褪色的家族时光胶囊。</p>
+        <div class="family-icons">
+            <i class="fas fa-child"></i> <i class="fas fa-heart"></i> <i class="fas fa-user-graduate"></i> <i class="fas fa-heart"></i> <i class="fas fa-user-plus"></i>
+        </div>
+    </div>
+</div>
+
+<!-- 全局模态框 -->
+<div id="globalModal" class="modal-overlay">
+    <div class="modal-container">
+        <div class="modal-header">
+            <h3 id="modalTitle">功能详情</h3>
+            <button class="close-modal" id="closeModalBtn">&times;</button>
+        </div>
+        <div class="modal-body" id="modalBody">
+            加载中...
+        </div>
+        <div class="modal-footer">
+            <button class="small-btn" id="modalCloseFooter">关闭</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function() {
+        // DOM 元素
+        const modalOverlay = document.getElementById('globalModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalBody = document.getElementById('modalBody');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const modalCloseFooter = document.getElementById('modalCloseFooter');
+
+        // 辅助关闭模态框
+        function closeModal() {
+            modalOverlay.classList.remove('active');
+        }
+        function openModal(title, content) {
+            modalTitle.innerText = title;
+            modalBody.innerHTML = content;
+            modalOverlay.classList.add('active');
+        }
+
+        closeModalBtn.addEventListener('click', closeModal);
+        modalCloseFooter.addEventListener('click', closeModal);
+        modalOverlay.addEventListener('click', (e) => {
+            if(e.target === modalOverlay) closeModal();
+        });
+
+        // ---------- 各功能具体内容生成器（符合公益/付费特色）----------
+        // 公共旅游规划内容（两个版本均可展示，内容略有差异但核心丰富）
+        function getTravelContent(version) {
+            const premiumNote = version === 'paid' ? '<p><i class="fas fa-gem"></i> <strong>尊享权益：</strong>专属私人旅行顾问 + 代际共游优惠套餐推荐</p><hr>' : '<p><i class="fas fa-leaf"></i> 公益版基础路线推荐，付费版解锁个性定制路线与酒店折扣。</p><hr>';
+            return `
+                <div style="text-align:center;"><i class="fas fa-map-marked-alt" style="font-size:2.5rem; color:#2f6b47;"></i></div>
+                <h4>🌿 银发友好 · 代际同游路线</h4>
+                <ul style="margin:1rem 0 0 1.2rem;">
+                    <li><strong>江南慢时光：</strong> 杭州西湖/苏州园林，轮椅友好步道，配备养生茶歇</li>
+                    <li><strong>海滨康养线：</strong> 厦门·鼓浪屿，低强度徒步+沿海观光车，家庭互动摄影点</li>
+                    <li><strong>文化怀旧专列：</strong> 北京故宫/颐和园，专业老年讲解，回忆打卡手册</li>
+                </ul>
+                ${premiumNote}
+                <p>✨ 子女可远程参与行程规划，AI根据健康数据推荐舒适节点。${version === 'paid' ? '付费版支持专属导游预约、酒店升级及全程安全监护。' : '公益版每月可生成一次基础路线，覆盖主要城市。'}</p>
+                <button class="small-btn" style="margin-top:12px;" onclick="alert('❤️ 客服将联系您定制详细行程，代际共融让爱同行~')">咨询路线管家</button>
+            `;
+        }
+
+        // VR体验内容
+        function getVRContent(version) {
+            return `
+                <div style="text-align:center;"><i class="fas fa-vr-cardboard" style="font-size:2.5rem; color:#4a7c59;"></i></div>
+                <h4>🎮 沉浸式VR体验 · 足不出户看世界</h4>
+                <p>戴上VR设备，体验名胜古迹、家庭虚拟博物馆，或与孙辈共玩益智互动游戏。</p>
+                <p><strong>推荐场景：</strong> “长江三峡记忆之旅”、“老上海风情街”、“宇宙星空漫游”</p>
+                <hr>
+                <p>${version === 'paid' ? '🌟 付费版专享：每周更新VR内容库，支持多人代际联机，子女远程同步视角共同体验。' : '🌟 公益版提供基础VR全景视频库，每月更新10个经典场景，支持线下社区借用设备。'}</p>
+                <button class="small-btn" style="margin-top:10px;" onclick="alert('VR体验预约即将开放，请联系社区或下载APP查看详细指南。')">体验预约</button>
+            `;
+        }
+
+        // AI健康评测通用（增强模拟，带简易智能问卷）
+        function getHealthContent(version) {
+            // 提供简易评测交互 (内嵌一个健康自测模拟)
+            return `
+                <div style="text-align:center;"><i class="fas fa-heartbeat" style="font-size:2.5rem; color:#dd6b4a;"></i></div>
+                <h4>🧠 AI健康评估 · 您的专属健康顾问</h4>
+                <p>基于大数据模型快速分析体质，给出生活建议。${version === 'paid' ? '付费版支持连续数据追踪 + 名医解读报告' : '公益版提供基础健康评估与日常建议'}</p>
+                <div id="healthQuizContainer">
+                    <label>1. 最近一周睡眠质量？</label>
+                    <select id="sleepQuality">
+                        <option value="好">好（6-8小时深睡）</option>
+                        <option value="一般">一般（易醒或不足）</option>
+                        <option value="差">差（失眠或严重不足）</option>
+                    </select>
+                    <label>2. 日常活动能力？</label>
+                    <select id="activityLevel">
+                        <option value="活跃">活跃（每日散步/锻炼）</option>
+                        <option value="中等">中等（少量活动）</option>
+                        <option value="较弱">较弱（大部分静坐）</option>
+                    </select>
+                    <label>3. 慢性病史（高血压/糖尿病等）</label>
+                    <select id="chronic">
+                        <option value="无">无</option>
+                        <option value="有控制">有，控制良好</option>
+                        <option value="不稳定">有，不太稳定</option>
+                    </select>
+                    <button class="small-btn" id="runHealthEval" style="margin-top:12px;">✨ AI智能评测</button>
+                    <div id="healthResult" style="margin-top:16px; padding:12px; background:#eef5e8; border-radius:20px;"></div>
+                </div>
+                <script>
+                document.getElementById('runHealthEval')?.addEventListener('click', function() {
+                    const sleep = document.getElementById('sleepQuality').value;
+                    const activity = document.getElementById('activityLevel').value;
+                    const chronic = document.getElementById('chronic').value;
+                    let score = 85;
+                    if(sleep === '一般') score -= 10;
+                    if(sleep === '差') score -= 25;
+                    if(activity === '中等') score -= 5;
+                    if(activity === '较弱') score -= 20;
+                    if(chronic === '有控制') score -= 5;
+                    if(chronic === '不稳定') score -= 20;
+                    score = Math.max(30, Math.min(100, score));
+                    let advice = '';
+                    if(score >= 80) advice = '身体状况良好，保持适度社交和脑力活动～';
+                    else if(score >= 60) advice = '注意改善睡眠与增加轻运动，推荐太极拳或健步走。';
+                    else advice = '建议定期体检，平台可提供健康课程与营养咨询。';
+                    document.getElementById('healthResult').innerHTML = \`<strong>健康指数：\${score}分</strong><br/>\${advice}<br/>${version === 'paid' ? '📊 付费版已保存本次记录至记忆数据库，生成月度趋势图表。' : '📋 公益版可随时重新评测，全面守护健康。'}\`;
+                });
+                <\/script>
+            `;
+        }
+
+        // 回忆录代写 (公益版) 基础引导
+        function getMemoirFree() {
+            return `
+                <div><i class="fas fa-book-open" style="font-size:2rem;"></i></div>
+                <h4>📖 回忆录代写 · 公益暖心版</h4>
+                <p>提供回忆录写作框架、智能辅助问答，生成个人生平草稿，支持导出文字。</p>
+                <p>✨ 操作步骤：</p>
+                <ol style="margin-left:1.2rem;">
+                    <li>回答AI关于童年、工作、家庭等关键问题；</li>
+                    <li>系统整理生成时光故事大纲；</li>
+                    <li>志愿者团队辅助润色（限量每月1次）。</li>
+                </ol>
+                <textarea rows="3" placeholder="写下您最难忘的记忆片段..." style="width:100%; border-radius: 1rem; margin:1rem 0; padding:0.5rem;"></textarea>
+                <button class="small-btn" onclick="alert('感谢参与！我们的公益写手会在3个工作日内联系您整理回忆录。')">提交回忆片段</button>
+                <p class="badge" style="margin-top:12px;">公益免费 · 保留家族温度</p>
+            `;
+        }
+
+        // 回忆录入代写 (付费版：专业代写 + 个性录入)
+        function getMemoirPremium() {
+            return `
+                <div><i class="fas fa-pen-fancy" style="font-size:2rem; color:#c96f2d;"></i></div>
+                <h4>✍️ 回忆录入代写 · 尊享传记服务</h4>
+                <p>专业作家一对一访谈，代际共融记录人生故事，定制纸质书/电子书，永久存入记忆数据库。</p>
+                <ul style="margin: 1rem 0 1rem 1.2rem;">
+                    <li>🎤 深度访谈（线上/上门）</li>
+                    <li>📸 老照片数字化+故事背景嵌入</li>
+                    <li>📘 印刷精美回忆录，馈赠晚辈传承家风</li>
+                </ul>
+                <button class="small-btn" onclick="alert('尊享代写顾问将联系您，首单赠送记忆数据库扩容特权。')">立即预约代写</button>
+                <p style="margin-top:12px;"><i class="fas fa-database"></i> 所有稿件自动同步至您的专属“记忆数据库”永久保存，家族成员可共赏。</p>
+            `;
+        }
+
+        // 记忆数据库 (付费版核心)
+        function getMemoryDatabase() {
+            // 模拟存储条目演示
+            return `
+                <div><i class="fas fa-database" style="font-size:2rem; color:#287a4b;"></i></div>
+                <h4>💾 记忆数据库 · 家族精神传承库</h4>
+                <p>云端存储回忆录、照片、声音日记，AI智能归类，支持代际共享权限。</p>
+                <div style="background:#eef3e9; border-radius:1rem; padding:0.8rem; margin:1rem 0;">
+                    <strong>📌 已存记忆片段（演示）</strong>
+                    <div class="memory-item"><i class="fas fa-image"></i> 1962年 老屋合影 · 2025年3月录入</div>
+                    <div class="memory-item"><i class="fas fa-head-side-vr"></i> 爷爷的戏曲回忆录（音频） · 代写精校版</div>
+                    <div class="memory-item"><i class="fas fa-file-alt"></i> 金婚故事 · 完整回忆录手稿</div>
+                </div>
+                <p><strong>✨ 付费版独享功能：</strong>无限存储空间，人脸时光轴，AI生成家族史时间线，后代可留言互动。</p>
+                <button class="small-btn" onclick="alert('记忆数据库正在构建您的家庭树，上传回忆即刻激活传承之旅。')">上传新记忆</button>
+            `;
+        }
+
+        // 公共入口依据 feature 和 version 显示不同内容
+        function handleFeatureClick(featureType, version) {
+            switch(featureType) {
+                case 'travel_free':
+                case 'travel_paid':
+                    openModal('🚌 旅游规划路线 · 代际同游', getTravelContent(version));
+                    break;
+                case 'vr_free':
+                case 'vr_paid':
+                    openModal('🥽 VR虚拟现实体验馆', getVRContent(version));
+                    break;
+                case 'health_free':
+                case 'health_paid':
+                    openModal('🧬 AI健康智慧评测', getHealthContent(version));
+                    break;
+                case 'memoir_free':
+                    openModal('📜 回忆录代写 (公益版)', getMemoirFree());
+                    break;
+                case 'memoir_premium':
+                    openModal('🖋️ 回忆录入代写 (尊享版)', getMemoirPremium());
+                    break;
+                case 'memorydb':
+                    openModal('🗄️ 记忆数据库 · 时光珍藏馆', getMemoryDatabase());
+                    break;
+                default:
+                    openModal('功能探索', '<p>更多精彩即将上线，代际共融始终陪伴。</p>');
+            }
+        }
+
+        // 绑定公益版功能点击
+        const freeFeatures = document.querySelectorAll('#free-features li');
+        freeFeatures.forEach(li => {
+            li.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const feature = li.getAttribute('data-feature');
+                const version = li.getAttribute('data-version'); // free
+                if(feature === 'memoir_free') handleFeatureClick('memoir_free', version);
+                else if(feature === 'travel_free') handleFeatureClick('travel_free', version);
+                else if(feature === 'vr_free') handleFeatureClick('vr_free', version);
+                else if(feature === 'health_free') handleFeatureClick('health_free', version);
+                else handleFeatureClick(feature, version);
+            });
+        });
+
+        // 付费版功能点击
+        const paidFeatures = document.querySelectorAll('#paid-features li');
+        paidFeatures.forEach(li => {
+            li.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const feature = li.getAttribute('data-feature');
+                const version = li.getAttribute('data-version');
+                if(feature === 'travel_paid') handleFeatureClick('travel_paid', version);
+                else if(feature === 'vr_paid') handleFeatureClick('vr_paid', version);
+                else if(feature === 'health_paid') handleFeatureClick('health_paid', version);
+                else if(feature === 'memoir_premium') handleFeatureClick('memoir_premium', version);
+                else if(feature === 'memorydb') handleFeatureClick('memorydb', version);
+                else handleFeatureClick(feature, version);
+            });
+        });
+
+        // 按钮额外反馈（模拟升级或开启）
+        document.getElementById('freePlanBtn').addEventListener('click', () => {
+            openModal('❤️ 开启公益版', '<p>您已加入代际共融公益计划！享受旅游规划、VR体验、AI健康评测与基础回忆录代写服务。社区志愿者将与您暖心同行。</p><i class="fas fa-smile-wink"></i> 传递温暖，智慧养老。');
+        });
+        document.getElementById('paidPlanBtn').addEventListener('click', () => {
+            openModal('✨ 升级尊享付费版', '<p>🎉 成功升级至尊享版！解锁全部高级功能：回忆录入代写 + 记忆数据库 + 个性化深度旅游/健康管家。代际共融，记录永恒温情。</p><p>每月仅¥39.9，让爱与记忆永续。</p><button class="small-btn" onclick="alert(\'模拟支付体验，实际平台将提供7天免费试用。\')">立即体验试用</button>');
+        });
+    })();
+</script>
+</body>
+</html>
